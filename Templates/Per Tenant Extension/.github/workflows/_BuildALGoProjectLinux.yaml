@@ -107,8 +107,12 @@ jobs:
     name: ${{ inputs.projectName }} (${{ inputs.buildMode }}, Linux fast lane)
     # Pinned to a specific commit (not @master) so an upstream change in
     # bc-linux can't silently break this repo's PR gate.
-    uses: aldevtools/MsDyn365Bc.On.Linux/.github/workflows/bc-test-from-source.yml@85b4e7e2e6222a6b9cbda8e9c91d25f22c396774
+    # asioservices fork (asioservices/AL-Go#3): adds the TestPage-of-an-API-page
+    # routing to websocket (aldevtools/MsDyn365Bc.On.Linux#273). bc_linux_ref keeps
+    # the scripts on the same commit as this workflow.
+    uses: asioservices/MsDyn365Bc.On.Linux/.github/workflows/bc-test-from-source.yml@cb8a2185bc16ad7e261d0f5995284514cbb26178
     with:
+      bc_linux_ref: cb8a2185bc16ad7e261d0f5995284514cbb26178
       bc_version: ${{ inputs.bcVersion != '' && inputs.bcVersion || '27.5' }}
       bc_country: ${{ inputs.bcCountry }}
       al_tool_version: ${{ inputs.alToolVersion }}
