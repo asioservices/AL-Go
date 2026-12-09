@@ -1,3 +1,7 @@
+### Linux fast lane: pull request builds now carry the AL-Go version number
+
+The fast lane already computed the app version (Major.Minor from repoVersion, Build/Revision from the versioning strategy) but only `CICD.yaml` passed it to bc-linux. `PullRequestHandler.yaml` did not, so a PR build compiled the apps with the version committed in app.json (for example 2.10.0.0), and Publish To Environment with `PR_<n>` then skipped them as "already installed in a higher version". Both templates now pass `appVersionMajorMinor`, `appVersionBuild` and `appVersionRevision` on pull requests too.
+
 ### Windows pipeline: projects without installApps/installTestApps no longer fail at "Installing test apps"
 
 On Windows PowerShell 5.1 (the default `githubRunnerShell`), an empty install list was parsed as a list with one empty entry. Run-AlPipeline then failed with "Cannot bind argument to parameter 'Path' because it is an empty string." Empty install lists now stay empty on both PowerShell editions. The fix for a single install app whose publisher name contains a comma is kept.
